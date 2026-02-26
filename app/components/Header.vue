@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { Menu, Search, User } from "lucide-vue-next";
+import { LogOut, Menu, Search } from "lucide-vue-next";
+
+const user = useSupabaseUser();
+const client = useSupabaseClient();
+const router = useRouter();
+
+const handleLogout = async () => {
+  await client.auth.signOut();
+  router.push("/login");
+};
 </script>
 
 <template>
@@ -37,9 +46,34 @@ import { Menu, Search, User } from "lucide-vue-next";
         <button class="p-2 hover:bg-white/10 rounded-full transition-colors">
           <Search class="w-6 h-6 text-white" />
         </button>
-        <button class="p-2 hover:bg-white/10 rounded-full transition-colors">
-          <User class="w-6 h-6 text-white" />
-        </button>
+
+        <div v-if="user" class="flex items-center gap-4">
+          <span class="text-sm hidden sm:block text-gray-300"
+            >Hi, {{ user.user_metadata.full_name || "User" }}</span
+          >
+          <button
+            @click="handleLogout"
+            class="p-2 hover:bg-white/10 rounded-full transition-colors"
+            title="Logout"
+          >
+            <LogOut
+              class="w-5 h-5 text-gray-400 hover:text-red-400 transition-colors"
+            />
+          </button>
+        </div>
+        <div v-else class="flex items-center gap-4">
+          <NuxtLink
+            to="/login"
+            class="text-sm font-medium hover:text-primary transition-colors"
+            >Login</NuxtLink
+          >
+          <NuxtLink
+            to="/signup"
+            class="bg-white text-black px-4 py-2 rounded-full text-sm font-bold hover:bg-gray-200 transition-colors"
+          >
+            Sign Up
+          </NuxtLink>
+        </div>
       </div>
     </div>
   </header>

@@ -12,20 +12,23 @@ export default <Config>{
   theme: {
     extend: {
       colors: {
-        background: "#0a0a12",
+        background: "#09090b", // Zinc 950
+        surface: {
+          DEFAULT: "#18181b", // Zinc 900
+          light: "#27272a", // Zinc 800
+        },
         primary: {
-          DEFAULT: "#6366f1", // Indigo
-          dark: "#4f46e5",
+          DEFAULT: "#ef4444", // Red 500
+          dark: "#dc2626",
         },
         secondary: {
-          DEFAULT: "#ec4899", // Pink
-          dark: "#db2777",
+          DEFAULT: "#3b82f6", // Blue 500
+          dark: "#2563eb",
         },
         accent: {
           DEFAULT: "#8b5cf6", // Violet
           dark: "#7c3aed",
         },
-        surface: "#1e1b2e",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
